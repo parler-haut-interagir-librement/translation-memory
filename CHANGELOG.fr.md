@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f8123f8e3ef2c4043ed58b659240ef93b606307bc8b10e207787af706f8632c7 -->
+<!-- phil-dev source-sha256=e0cce11f472edbc54c1162e91c299913e38bb5e71b9ec65edbc524b08de90ec5 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,13 @@ Tous les changements notables de `phil/translation-memory` sont consignés dans 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.3-alpha - 2026-12-16
 
-La prochaine version est la 0.1.2-alpha.
+### Modifié
+
+- Exige `phil/text-diff` 0.3 et `phil/ujo` 0.2, les versions mineures publiées le 2026-12-15, et aucune plus ancienne.
+
+## 0.1.2-alpha - 2026-12-08
 
 ### Modifié
 
