@@ -29,12 +29,14 @@
         "ext-intl": "*",
         "ext-libxml": "*",
         "ext-mbstring": "*",
+        "ext-xmlreader": "*",
         "phil/fonts": "^0.1@dev",
         "phil/text-diff": "^0.3@dev",
-        "phil/ujo": "^0.3@dev",
+        "phil/ujo": "^0.3@dev || ^0.4@dev",
         "symfony/string": "^8.2"
     },
     "require-dev": {
+        "phil/bench": "^0.1@dev",
         "phpunit/phpunit": "^13.4"
     },
     "minimum-stability": "dev",
@@ -51,7 +53,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=d3f521d2ad1fed81609e2362cd3bfbcee42899b7ec8edf8e4d0b3a08f565a444 -->
+<!-- phil-dev source-sha256=3ac94128356d15dbabbcb81cd721f381f608e7fd458c245e5ec437d7c1285fe5 -->
 # phil/translation-memory
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/translation-memory/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/translation-memory)
@@ -22,11 +22,11 @@ fois la même phrase, le glossaire garde le vocabulaire d'un jeu ou d'un produit
 seuls les segments qui ont changé demandent du travail de nouveau.
 
 C'est une bibliothèque PHP simple dont les prérequis sont `ext-ctype`, `ext-dom`, `ext-intl`, `ext-libxml`,
-`ext-mbstring`, `phil/ujo` (UJO (Universal JSON Output), le format de document à blocs), `phil/text-diff`, qui montre ce
-qui a changé dans la source d'un segment périmé, et `phil/fonts`, qui lit la table des caractères de la police d'un
-gabarit. La bibliothèque n'enregistre rien : l'application conserve les segments où elle veut et donne un stockage à la
-mémoire, en mémoire ou le sien. `phil/translation-bundle` conserve les deux dans Doctrine et ajoute un écran de
-traduction.
+`ext-mbstring`, `ext-xmlreader`, `phil/ujo` (UJO (Universal JSON Output), le format de document à blocs),
+`phil/text-diff`, qui montre ce qui a changé dans la source d'un segment périmé, et `phil/fonts`, qui lit la table des
+caractères de la police d'un gabarit. La bibliothèque n'enregistre rien : l'application conserve les segments où elle
+veut et donne un stockage à la mémoire, en mémoire ou le sien. `phil/translation-bundle` conserve les deux dans Doctrine
+et ajoute un écran de traduction.
 
 La conception est petite : un `Segment` est une valeur avec une clé, une source, une `Fingerprint`, un `SegmentState`
 et une cible. `UjoSegmenter` découpe un document en `SourceSegment`, avec un `SentenceSplitter` pour le découpage par
@@ -52,7 +52,7 @@ exécute les `Check` de l'espace de noms `Check`. `XliffWriter`, `XliffReader` e
 | Formes fléchies des termes du glossaire, écrites ou produites par un fléchisseur ; pluriels de l'anglais et du français par les fléchisseurs de `symfony/string` | Implémenté et testé |
 | Contrôles de qualité : ponctuation, espaces, balises, pluriels ICU, identique à la source, chacun écarté par un indicateur | Implémenté et testé |
 | Taille rendue en pixels à partir des chasses d'une police ; les caractères que dessine une face de `phil/fonts` | Implémenté et testé |
-| XLIFF 2.1 écrit, avec les balises en codes en ligne ; XLIFF 2.0, 2.1, 2.2 et 1.2 lus ; fichiers fusionnés dans les segments | Implémenté et testé |
+| XLIFF 2.1 écrit, avec les balises en codes en ligne ; XLIFF 2.0, 2.1, 2.2 et 1.2 lus ; fichiers fusionnés dans les segments, une cible changée depuis l'exportation gardée | Implémenté et testé |
 | TMX 1.4b écrit et lu ; TBX de 2019 écrit, TBX de 2019 et de 2008 lus | Implémenté et testé |
 
 ## Documentation
@@ -66,12 +66,13 @@ exécute les `Check` de l'espace de noms `Check`. `XliffWriter`, `XliffReader` e
 | [Variantes régionales](doc/fr/variants.md) | `Variants`, les langues parentes, les cibles héritées, la mémoire d'une variante. |
 | [Glossaire](doc/fr/glossary.md) | Les termes, les traductions permises, conservées et refusées, les formes fléchies, la recherche et la vérification. |
 | [Contrôles de qualité](doc/fr/checks.md) | Les contrôles, les catégories de pluriel, les indicateurs, la taille rendue en pixels, l'écriture d'un contrôle. |
-| [XLIFF](doc/fr/xliff.md) | L'exportation en XLIFF 2.1, l'importation de XLIFF 2.x et 1.2, la fusion, ce qui est refusé. |
+| [XLIFF](doc/fr/xliff.md) | L'exportation en XLIFF 2.1, l'importation de XLIFF 2.x et 1.2, la fusion, les conflits, ce qui est refusé. |
 | [TMX et TBX](doc/fr/tmx-and-tbx.md) | La mémoire en TMX, le glossaire en TBX, ce qui est lu et ce qui est refusé. |
 | [Exceptions](doc/fr/exceptions.md) | `TranslationMemoryException` et ses exceptions. |
 | [Points d'extension](doc/fr/extension-points.md) | Les ports, les arguments et les données qu'une application choisit ou remplace. |
 | [Tests](doc/fr/testing.md) | Les tests de la bibliothèque et son seuil de mutation, et comment tester du code qui traduit. |
 | [Référence](doc/fr/reference.md) | Chaque type de la bibliothèque, avec son rôle. |
+| [Mise à niveau](UPGRADE.fr.md) | Ce qui change d'une version mineure à la suivante, et quoi faire. |
 
 ## Démarrage rapide
 
@@ -103,8 +104,8 @@ $french = $segmenter->assemble($document, $segments);  // a UJO document, untran
 
 ## Prérequis
 
-PHP 8.5 ou plus récent, `ext-ctype`, `ext-dom`, `ext-intl`, `ext-libxml`, `ext-mbstring`, `phil/ujo`, `phil/text-diff`
-et `phil/fonts`.
+PHP 8.5 ou plus récent, `ext-ctype`, `ext-dom`, `ext-intl`, `ext-libxml`, `ext-mbstring`, `ext-xmlreader`,
+`phil/ujo`, `phil/text-diff` et `phil/fonts`.
 
 ## Contribuer
 
